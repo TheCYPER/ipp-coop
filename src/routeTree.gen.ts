@@ -43,6 +43,7 @@ import { Route as ApiDeskActionRouteImport } from './routes/api/desk.$action'
 import { Route as ApiP01AssistantRouteImport } from './routes/api/p01.assistant'
 import { Route as ApiP02AiRouteImport } from './routes/api/p02.ai'
 import { Route as ApiP03ReviewRouteImport } from './routes/api/p03.review'
+import { Route as ApiP05ChallengeRouteImport } from './routes/api/p05.challenge'
 import { Route as EmployerApplicantsIndexRouteImport } from './routes/employer.applicants.index'
 import { Route as EmployerApplicantsIdRouteImport } from './routes/employer.applicants.$id'
 import { Route as EmployerEditIdRouteImport } from './routes/employer.edit.$id'
@@ -219,6 +220,11 @@ const ApiP03ReviewRoute = ApiP03ReviewRouteImport.update({
   path: '/api/p03/review',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiP05ChallengeRoute = ApiP05ChallengeRouteImport.update({
+  id: '/api/p05/challenge',
+  path: '/api/p05/challenge',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EmployerApplicantsIndexRoute = EmployerApplicantsIndexRouteImport.update({
   id: '/employer/applicants/',
   path: '/employer/applicants/',
@@ -280,6 +286,7 @@ export interface FileRoutesByFullPath {
   '/api/p01/assistant': typeof ApiP01AssistantRoute
   '/api/p02/ai': typeof ApiP02AiRoute
   '/api/p03/review': typeof ApiP03ReviewRoute
+  '/api/p05/challenge': typeof ApiP05ChallengeRoute
   '/employer/applicants/$id': typeof EmployerApplicantsIdRoute
   '/employer/edit/$id': typeof EmployerEditIdRoute
   '/p04/internship/$id': typeof P04InternshipIdRoute
@@ -321,6 +328,7 @@ export interface FileRoutesByTo {
   '/api/p01/assistant': typeof ApiP01AssistantRoute
   '/api/p02/ai': typeof ApiP02AiRoute
   '/api/p03/review': typeof ApiP03ReviewRoute
+  '/api/p05/challenge': typeof ApiP05ChallengeRoute
   '/employer/applicants/$id': typeof EmployerApplicantsIdRoute
   '/employer/edit/$id': typeof EmployerEditIdRoute
   '/p04/internship/$id': typeof P04InternshipIdRoute
@@ -363,6 +371,7 @@ export interface FileRoutesById {
   '/api/p01/assistant': typeof ApiP01AssistantRoute
   '/api/p02/ai': typeof ApiP02AiRoute
   '/api/p03/review': typeof ApiP03ReviewRoute
+  '/api/p05/challenge': typeof ApiP05ChallengeRoute
   '/employer/applicants/$id': typeof EmployerApplicantsIdRoute
   '/employer/edit/$id': typeof EmployerEditIdRoute
   '/p04/internship/$id': typeof P04InternshipIdRoute
@@ -406,6 +415,7 @@ export interface FileRouteTypes {
     | '/api/p01/assistant'
     | '/api/p02/ai'
     | '/api/p03/review'
+    | '/api/p05/challenge'
     | '/employer/applicants/$id'
     | '/employer/edit/$id'
     | '/p04/internship/$id'
@@ -447,6 +457,7 @@ export interface FileRouteTypes {
     | '/api/p01/assistant'
     | '/api/p02/ai'
     | '/api/p03/review'
+    | '/api/p05/challenge'
     | '/employer/applicants/$id'
     | '/employer/edit/$id'
     | '/p04/internship/$id'
@@ -488,6 +499,7 @@ export interface FileRouteTypes {
     | '/api/p01/assistant'
     | '/api/p02/ai'
     | '/api/p03/review'
+    | '/api/p05/challenge'
     | '/employer/applicants/$id'
     | '/employer/edit/$id'
     | '/p04/internship/$id'
@@ -530,6 +542,7 @@ export interface RootRouteChildren {
   ApiP01AssistantRoute: typeof ApiP01AssistantRoute
   ApiP02AiRoute: typeof ApiP02AiRoute
   ApiP03ReviewRoute: typeof ApiP03ReviewRoute
+  ApiP05ChallengeRoute: typeof ApiP05ChallengeRoute
   EmployerApplicantsIdRoute: typeof EmployerApplicantsIdRoute
   EmployerEditIdRoute: typeof EmployerEditIdRoute
   P04InternshipIdRoute: typeof P04InternshipIdRoute
@@ -777,6 +790,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiP03ReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/p05/challenge': {
+      id: '/api/p05/challenge'
+      path: '/api/p05/challenge'
+      fullPath: '/api/p05/challenge'
+      preLoaderRoute: typeof ApiP05ChallengeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/employer/applicants/': {
       id: '/employer/applicants/'
       path: '/employer/applicants'
@@ -850,6 +870,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiP01AssistantRoute: ApiP01AssistantRoute,
   ApiP02AiRoute: ApiP02AiRoute,
   ApiP03ReviewRoute: ApiP03ReviewRoute,
+  ApiP05ChallengeRoute: ApiP05ChallengeRoute,
   EmployerApplicantsIdRoute: EmployerApplicantsIdRoute,
   EmployerEditIdRoute: EmployerEditIdRoute,
   P04InternshipIdRoute: P04InternshipIdRoute,
